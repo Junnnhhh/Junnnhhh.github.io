@@ -1,0 +1,44 @@
+
+baseURL: "https://junnnhhh.github.io/"
+languageCode: "ko-kr"
+title: "Junnnhhh"
+theme: ["PaperMod"]
+
+enableRobotsTXT: true
+
+pagination:
+  pagerSize: 10
+
+params:
+  env: production
+  description: "Junnnhhh's Tech Blog & Portfolio"
+  author: "Junnnhhh"
+  defaultTheme: auto
+
+  ShowReadingTime: true
+  ShowCodeCopyButtons: true
+  ShowPostNavLinks: true
+  ShowBreadCrumbs: true
+
+  homeInfoParams:
+    Title: "안녕하세요, Junnnhhh입니다."
+    Content: "Java와 Spring을 중심으로 개발하며, 경험과 배움을 기록합니다."
+
+  socialIcons:
+    - name: github
+      url: "https://github.com/Junnnhhh"
+
+menu:
+  main:
+    - identifier: about
+      name: About
+      url: /about/
+      weight: 10
+    - identifier: posts
+      name: Posts
+      url: /posts/
+      weight: 20
+    - identifier: projects
+      name: Projects
+      url: /projects/
+      weight: 30
