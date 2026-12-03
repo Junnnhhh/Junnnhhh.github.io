@@ -2,6 +2,7 @@
 /* Junnnhhh - Terminal Theme */
 
 :root {
+  --font-mono: Consolas, "Cascadia Code", "Noto Sans KR", monospace;
   --theme: #0d1117;
   --entry: #161b22;
   --primary: #e6edf3;
@@ -26,8 +27,14 @@
 }
 
 body {
-  font-family: Consolas, "Cascadia Code",
-    "Noto Sans KR", monospace;
+  font-family: var(--font-mono);
+}
+
+pre,
+code,
+kbd,
+samp {
+  font-family: var(--font-mono);
 }
 
 .main {
