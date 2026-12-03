@@ -1,44 +1,130 @@
 
+# ==========================================
+# Junnnhhh Tech Blog & Portfolio
+# Hugo + PaperMod
+# ==========================================
+
 baseURL: "https://junnnhhh.github.io/"
 languageCode: "ko-kr"
 title: "Junnnhhh"
 theme: ["PaperMod"]
 
 enableRobotsTXT: true
+enableEmoji: true
 
+# Pagination
 pagination:
   pagerSize: 10
 
+# Taxonomies
+taxonomies:
+  category: categories
+  tag: tags
+  series: series
+
+# Markdown Rendering
+markup:
+  goldmark:
+    renderer:
+      unsafe: true
+
+  highlight:
+    codeFences: true
+    guessSyntax: true
+    lineNos: true
+    noClasses: false
+
+# PaperMod Settings
 params:
   env: production
+
+  title: "Junnnhhh"
   description: "Junnnhhh's Tech Blog & Portfolio"
   author: "Junnnhhh"
-  defaultTheme: auto
+  keywords:
+    - Java
+    - Spring Boot
+    - Backend
+    - Kafka
+    - Linux
+    - DevOps
 
+  # Theme - Terminal Dark
+  defaultTheme: dark
+  disableThemeToggle: true
+
+  # General
   ShowReadingTime: true
-  ShowCodeCopyButtons: true
+  ShowShareButtons: false
   ShowPostNavLinks: true
   ShowBreadCrumbs: true
+  ShowCodeCopyButtons: true
+  ShowWordCount: false
+  ShowRssButtonInSectionTermList: true
+  ShowToc: true
+  TocOpen: false
 
+  # Home
   homeInfoParams:
-    Title: "안녕하세요, Junnnhhh입니다."
-    Content: "Java와 Spring을 중심으로 개발하며, 경험과 배움을 기록합니다."
+    Title: "Junnnhhh"
+    Content: "Backend Developer"
 
+  # Social Links
   socialIcons:
     - name: github
       url: "https://github.com/Junnnhhh"
 
+  # Search
+  fuseOpts:
+    isCaseSensitive: false
+    shouldSort: true
+    location: 0
+    distance: 1000
+    threshold: 0.4
+    minMatchCharLength: 2
+    keys:
+      - title
+      - permalink
+      - summary
+      - content
+
+# Navigation
 menu:
   main:
-    - identifier: about
-      name: About
-      url: /about/
+    - identifier: home
+      name: Home
+      url: /
       weight: 10
+
     - identifier: posts
       name: Posts
       url: /posts/
       weight: 20
+
     - identifier: projects
       name: Projects
       url: /projects/
       weight: 30
+
+    - identifier: about
+      name: About
+      url: /about/
+      weight: 40
+
+    - identifier: search
+      name: Search
+      url: /search/
+      weight: 50
+
+# Output Formats
+outputs:
+  home:
+    - HTML
+    - RSS
+    - JSON
+
+# Sitemap
+sitemap:
+  changefreq: weekly
+  priority: 0.5
+  filename: sitemap.xml

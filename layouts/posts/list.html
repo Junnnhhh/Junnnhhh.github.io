@@ -1,0 +1,259 @@
+
+{{- define "main" }}
+
+{{- $pages := .RegularPagesRecursive.ByDate.Reverse }}
+{{- $folders := slice }}
+
+{{- range where site.Pages "Section" "posts" }}
+  {{- if .File }}
+    {{- $dir := strings.TrimPrefix "posts/" (replace .File.Dir "\\" "/") }}
+    {{- $folder := strings.TrimSuffix "/" $dir }}
+    {{- if and $folder (not (in $folders $folder)) }}
+      {{- $folders = $folders | append $folder }}
+    {{- end }}
+  {{- end }}
+{{- end }}
+
+<header class="page-header">
+  <h1>Posts<span style="color:#7ee787">_</span></h1>
+  <div class="post-description">
+    #학습과 경험을 정리
+  </div>
+</header>
+
+<section class="directory-posts">
+  <div class="directory-heading">
+    <span class="prompt">$</span> ls ~/posts/
+  </div>
+
+  <div class="directory-layout">
+  <nav class="directory-tree" aria-label="게시글 폴더">
+    <p class="directory-tree-label">Folders</p>
+    <button class="category-filter active"
+            type="button" data-filter="" aria-pressed="true">
+      전체 글 <span class="folder-count">{{ len $pages }}</span>
+    </button>
+    <ul class="folder-list">
+      {{ partial "post-folder-tree.html" (dict "folders" $folders "prefix" "" "pages" $pages) }}
+    </ul>
+  </nav>
+
+  <div class="directory-results">
+  <p id="folder-status" class="directory-status" role="status">전체 글 · {{ len $pages }}개</p>
+  <div id="post-list">
+    {{- range $pages }}
+      {{- $category := "" }}
+      {{- with .File }}
+        {{- $dir := strings.TrimPrefix "posts/" (replace .Dir "\\" "/") }}
+        {{- $category = strings.TrimSuffix "/" $dir }}
+      {{- end }}
+
+    <article class="directory-post"
+             data-category="{{ $category }}">
+      <div class="directory-post-content">
+        <a href="{{ .RelPermalink }}" class="directory-post-title">
+          {{ .Title }}
+        </a>
+
+        <div class="directory-post-meta">
+          <span class="directory-post-category">
+            {{ $category | default "미분류" }}
+          </span>
+          <span>
+            {{ .Date.Format "2006-01-02" }}
+          </span>
+        </div>
+
+        {{- with .Description }}
+        <p class="directory-post-description">{{ . }}</p>
+        {{- end }}
+      </div>
+    </article>
+    {{- end }}
+  </div>
+
+  <p class="directory-empty" id="empty-message" {{ if $pages }}hidden{{ end }}>
+    이 폴더에는 아직 게시글이 없습니다.
+  </p>
+  </div>
+  </div>
+</section>
+
+<style>
+.directory-posts {
+  margin-top: 30px;
+}
+.directory-heading {
+  color: var(--primary);
+  margin-bottom: 20px;
+  font-family: monospace;
+}
+.directory-heading .prompt {
+  color: #7ee787;
+}
+.directory-layout {
+  display: grid;
+  grid-template-columns: 190px minmax(0, 1fr);
+  gap: 26px;
+}
+.directory-tree {
+  align-self: start;
+  padding-right: 16px;
+  border-right: 1px solid var(--border);
+}
+.directory-tree-label,
+.directory-status {
+  color: var(--secondary);
+  font-size: 12px;
+  margin-bottom: 12px;
+}
+.folder-list {
+  list-style: none;
+  padding-left: 14px;
+  margin: 4px 0;
+  border-left: 1px solid var(--border);
+}
+.directory-tree > .folder-list {
+  padding-left: 0;
+  border-left: 0;
+}
+.folder-row {
+  display: flex;
+  align-items: center;
+}
+.folder-toggle {
+  flex: 0 0 24px;
+  min-height: 32px;
+  color: var(--secondary);
+  cursor: pointer;
+}
+.folder-toggle[aria-expanded="false"] span {
+  display: inline-block;
+  transform: rotate(-90deg);
+}
+.folder-leaf {
+  width: 24px;
+  flex-shrink: 0;
+}
+.folder-count {
+  margin-left: auto;
+  color: var(--secondary);
+  font-size: 11px;
+}
+.category-filter {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  width: 100%;
+  min-width: 0;
+  padding: 6px 8px;
+  border-radius: 4px;
+  color: var(--primary);
+  font-size: 13px;
+  text-align: left;
+  overflow-wrap: anywhere;
+  cursor: pointer;
+}
+.category-filter:hover {
+  background: var(--entry);
+}
+.category-filter.active {
+  background: var(--tertiary);
+  color: var(--accent);
+}
+.category-filter:focus-visible,
+.folder-toggle:focus-visible {
+  outline: 2px solid var(--link);
+  outline-offset: 2px;
+}
+.folder-list[hidden] {
+  display: none;
+}
+@media (max-width: 600px) {
+  .directory-layout {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 20px;
+  }
+  .directory-tree {
+    padding: 0 0 16px;
+    border-right: 0;
+    border-bottom: 1px solid var(--border);
+  }
+}
+.directory-post {
+  padding: 20px 0;
+  border-bottom: 1px solid var(--border);
+}
+.directory-post-title {
+  color: var(--primary);
+  font-size: 17px;
+  font-weight: 600;
+  text-decoration: none;
+}
+.directory-post-title:hover {
+  color: #58a6ff;
+}
+.directory-post-meta {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 15px;
+  margin-top: 8px;
+  color: var(--secondary);
+  font-size: 12px;
+}
+.directory-post-category {
+  color: #7ee787;
+}
+.directory-post-description {
+  margin-top: 10px;
+  color: var(--secondary);
+  font-size: 13px;
+}
+.directory-empty {
+  color: var(--secondary);
+  padding: 25px 0;
+}
+</style>
+
+<script>
+document.addEventListener("DOMContentLoaded", function () {
+  const buttons = document.querySelectorAll(".category-filter");
+  const posts = document.querySelectorAll(".directory-post");
+  const empty = document.getElementById("empty-message");
+  const status = document.getElementById("folder-status");
+
+  document.querySelectorAll(".folder-toggle").forEach(function (toggle) {
+    toggle.addEventListener("click", function () {
+      const expanded = toggle.getAttribute("aria-expanded") === "true";
+      toggle.setAttribute("aria-expanded", String(!expanded));
+      document.getElementById(toggle.getAttribute("aria-controls")).hidden = expanded;
+    });
+  });
+
+  buttons.forEach(function (button) {
+    button.addEventListener("click", function () {
+      const filter = button.dataset.filter;
+      let visible = 0;
+
+      buttons.forEach(function (b) {
+        b.classList.toggle("active", b === button);
+        b.setAttribute("aria-pressed", String(b === button));
+      });
+
+      posts.forEach(function (post) {
+        const show = filter === "" ||
+          post.dataset.category === filter ||
+          post.dataset.category.startsWith(filter + "/");
+
+        post.hidden = !show;
+        if (show) visible++;
+      });
+
+      empty.hidden = visible > 0;
+      status.textContent = (filter || "전체 글") + " · " + visible + "개";
+    });
+  });
+});
+</script>
+
+{{- end }}

@@ -1,0 +1,384 @@
+
+/* Junnnhhh - Terminal Theme */
+
+:root {
+  --theme: #0d1117;
+  --entry: #161b22;
+  --primary: #e6edf3;
+  --secondary: #8b949e;
+  --tertiary: #21262d;
+  --content: #c9d1d9;
+  --border: #30363d;
+  --code-bg: #161b22;
+  --accent: #7ee787;
+  --link: #58a6ff;
+}
+
+:root[data-theme="dark"] {
+  --theme: #0d1117;
+  --entry: #161b22;
+  --primary: #e6edf3;
+  --secondary: #8b949e;
+  --tertiary: #21262d;
+  --content: #c9d1d9;
+  --border: #30363d;
+  --code-bg: #161b22;
+}
+
+body {
+  font-family: Consolas, "Cascadia Code",
+    "Noto Sans KR", monospace;
+}
+
+.main {
+  max-width: 850px;
+}
+
+.logo a {
+  font-weight: 700;
+  letter-spacing: -0.5px;
+}
+
+.logo a::before {
+  content: "> ";
+  color: var(--accent);
+}
+
+/* Terminal window */
+
+.terminal-home {
+  margin: 16px 0 24px;
+  font-size: 15px;
+  line-height: 1.6;
+}
+
+.terminal-window {
+  background: #161b22;
+  border: 1px solid #30363d;
+  border-radius: 10px;
+  overflow: hidden;
+}
+
+.terminal-titlebar {
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 9px 12px;
+  background: #21262d;
+  color: #8b949e;
+  font-size: 12px;
+}
+
+.terminal-dots {
+  position: absolute;
+  left: 15px;
+  display: flex;
+  gap: 7px;
+}
+
+.terminal-dots span {
+  width: 10px;
+  height: 10px;
+  border-radius: 50%;
+}
+
+.terminal-dots span:nth-child(1) {
+  background: #ff5f57;
+}
+
+.terminal-dots span:nth-child(2) {
+  background: #febc2e;
+}
+
+.terminal-dots span:nth-child(3) {
+  background: #28c840;
+}
+
+.terminal-body {
+  padding: 22px;
+}
+
+.terminal-command {
+  color: #7ee787;
+  font-size: 13px;
+  margin: 0 0 10px;
+}
+
+.terminal-body h1 {
+  color: #f0f6fc;
+  font-size: clamp(22px, 4vw, 28px);
+  margin: 0 0 8px;
+}
+
+.terminal-description {
+  color: #8b949e;
+  line-height: 1.6;
+  margin-bottom: 22px;
+}
+
+.terminal-stack {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  margin-bottom: 22px;
+}
+
+.terminal-stack span {
+  background: #21262d;
+  color: #c9d1d9;
+  border: 1px solid #30363d;
+  padding: 3px 9px;
+  border-radius: 5px;
+  font-size: 12px;
+}
+
+.terminal-posts {
+  list-style: none;
+  padding: 0;
+  margin: 0 0 18px;
+}
+
+.terminal-posts li {
+  margin-bottom: 8px;
+  overflow-wrap: anywhere;
+}
+
+.terminal-posts a {
+  color: #c9d1d9;
+  text-decoration: none;
+}
+
+.terminal-posts a:hover {
+  color: #58a6ff;
+  text-decoration: underline;
+}
+
+.file-icon {
+  color: #58a6ff;
+  margin-right: 8px;
+}
+
+.terminal-empty {
+  color: #8b949e;
+}
+
+.terminal-prompt {
+  color: #7ee787;
+}
+
+.cursor {
+  color: #7ee787;
+  animation: blink 1.2s steps(2, start) infinite;
+}
+
+@keyframes blink {
+  to { opacity: 0; }
+}
+
+/* Posts */
+
+/* Compact cards following the home terminal. */
+.terminal-home ~ .post-entry {
+  padding: 16px 18px;
+  margin-bottom: 14px;
+}
+
+.terminal-home ~ .post-entry .entry-header h2 {
+  font-size: 20px;
+  line-height: 1.4;
+}
+
+.terminal-home ~ .post-entry .entry-content {
+  margin: 6px 0;
+  font-size: 13px;
+}
+
+.terminal-home ~ .post-entry .entry-footer {
+  font-size: 12px;
+}
+
+.post-entry {
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  transition: border-color 0.2s ease;
+}
+
+.post-entry:hover {
+  border-color: var(--link);
+}
+
+.post-title {
+  font-size: clamp(24px, 4vw, 30px);
+  line-height: 1.35;
+  letter-spacing: -0.5px;
+}
+
+.post-single {
+  --content-gap: 14px;
+  font-size: 16px;
+  line-height: 1.7;
+}
+
+.post-single .post-header {
+  margin-top: 20px;
+}
+
+.post-single .post-description {
+  font-size: 14px;
+}
+
+.post-single .post-meta,
+.post-single .breadcrumbs,
+.post-single .breadcrumbs a {
+  font-size: 13px;
+}
+
+.post-single .toc {
+  font-size: 14px;
+}
+
+.post-single .post-content {
+  margin: 22px 0;
+}
+
+.post-single .post-content h1 {
+  font-size: 28px;
+  margin: 28px 0 16px;
+}
+
+.post-single .post-content h2 {
+  font-size: 23px;
+  margin: 26px 0 14px;
+}
+
+.post-single .post-content h3 {
+  font-size: 20px;
+  margin: 22px 0 12px;
+}
+
+.post-single .post-content :is(h4, h5, h6) {
+  margin: 18px 0 10px;
+}
+
+.post-single .post-content code {
+  font-size: 0.875em;
+}
+
+.post-single .post-content pre code {
+  font-size: 12px;
+  line-height: 1.5;
+  padding: 7px 8px;
+}
+
+.post-single .post-content .highlight pre.chroma code {
+  padding: 6px 0;
+}
+
+.post-single .post-content .highlight pre.chroma .line .cl,
+.post-single .post-content .chroma .ln {
+  padding: 0 8px;
+}
+
+.post-single .post-content .chroma .lnt {
+  padding: 0 0 0 8px;
+}
+
+.post-single .post-content table {
+  font-size: 14px;
+}
+
+/* Article lists: keep nested levels readable without shrinking repeatedly. */
+.post-single .post-content :is(ul, ol) {
+  padding-inline-start: 1.75rem;
+  margin-block: 10px 14px;
+  font-size: 14px;
+  line-height: 1.75;
+  color: #b1bac4;
+}
+
+.post-single .post-content li {
+  margin-top: 6px;
+  padding-inline-start: 4px;
+}
+
+.post-single .post-content li::marker {
+  color: var(--accent);
+  font-weight: 600;
+}
+
+.post-single .post-content li > :is(ul, ol) {
+  margin-block: 6px 8px;
+  padding-inline-start: 1.5rem;
+  border-inline-start: 1px solid var(--border);
+}
+
+.post-single .post-content li li::marker {
+  color: var(--link);
+}
+
+.post-single .post-content li > p:not(:last-child) {
+  margin-bottom: 6px;
+}
+
+.post-single .post-content li :not(pre) > code,
+.post-single .post-content li > code {
+  font-size: 13px;
+}
+
+.post-content a {
+  color: var(--link);
+}
+
+.post-single .paginav {
+  border-radius: 6px;
+}
+
+.post-single .paginav a {
+  min-width: 0;
+  gap: 3px;
+  padding: 8px 12px;
+  line-height: 1.4;
+}
+
+.post-single .paginav .title {
+  font-size: 11px;
+  letter-spacing: 0;
+}
+
+.post-single .paginav-name {
+  font-size: 13px;
+  display: -webkit-box;
+  -webkit-box-orient: vertical;
+  -webkit-line-clamp: 2;
+  overflow: hidden;
+  overflow-wrap: anywhere;
+}
+
+@media (max-width: 600px) {
+  .terminal-body {
+    padding: 16px;
+  }
+
+  .terminal-home {
+    margin-top: 10px;
+  }
+
+  .terminal-home ~ .post-entry {
+    padding: 14px;
+  }
+
+  .terminal-home ~ .post-entry .entry-header h2 {
+    font-size: 18px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .cursor {
+    animation: none;
+  }
+
+  .post-entry {
+    transition: none;
+  }
+}

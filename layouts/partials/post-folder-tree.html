@@ -1,0 +1,46 @@
+{{- $folders := .folders -}}
+{{- $prefix := .prefix -}}
+{{- $pages := .pages -}}
+{{- $children := slice -}}
+{{- range $folders -}}
+  {{- if hasPrefix . $prefix -}}
+    {{- $remaining := strings.TrimPrefix $prefix . -}}
+    {{- $name := index (split $remaining "/") 0 -}}
+    {{- if and $name (not (in $children $name)) -}}
+      {{- $children = $children | append $name -}}
+    {{- end -}}
+  {{- end -}}
+{{- end -}}
+{{- range sort $children -}}
+  {{- $path := printf "%s%s" $prefix . -}}
+  {{- $childPrefix := printf "%s/" $path -}}
+  {{- $hasChildren := false -}}
+  {{- range $folders -}}
+    {{- if hasPrefix . $childPrefix -}}{{- $hasChildren = true -}}{{- end -}}
+  {{- end -}}
+  {{- $count := 0 -}}
+  {{- range $pages -}}
+    {{- with .File -}}
+      {{- $dir := strings.TrimSuffix "/" (strings.TrimPrefix "posts/" (replace .Dir "\\" "/")) -}}
+      {{- if or (eq $dir $path) (hasPrefix $dir $childPrefix) -}}
+        {{- $count = add $count 1 -}}
+      {{- end -}}
+    {{- end -}}
+  {{- end -}}
+  {{- $id := printf "folder-%s" (md5 $path) -}}
+  <li>
+    <div class="folder-row">
+      {{ if $hasChildren }}
+      <button class="folder-toggle" type="button" aria-expanded="true" aria-controls="{{ $id }}" aria-label="{{ . }} 하위 폴더 펼치기 또는 접기"><span aria-hidden="true">▾</span></button>
+      {{ else }}<span class="folder-leaf" aria-hidden="true"></span>{{ end }}
+      <button class="category-filter" type="button" data-filter="{{ $path }}" aria-pressed="false">
+        {{ . }} <span class="folder-count">{{ $count }}</span>
+      </button>
+    </div>
+    {{ if $hasChildren }}
+    <ul class="folder-list" id="{{ $id }}">
+      {{ partial "post-folder-tree.html" (dict "folders" $folders "prefix" $childPrefix "pages" $pages) }}
+    </ul>
+    {{ end }}
+  </li>
+{{- end -}}

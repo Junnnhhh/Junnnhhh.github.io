@@ -1,0 +1,20 @@
+{{- with .File -}}
+  {{- $current := $ -}}
+  {{- $pages := (where site.RegularPages "File.Dir" .Dir).ByDate.Reverse -}}
+  {{- if gt (len $pages) 1 -}}
+  <nav class="paginav" aria-label="같은 폴더의 이전글과 다음글">
+    {{- with $pages.Next $current }}
+    <a class="prev" href="{{ .RelPermalink }}">
+      <span class="title">« 이전글</span>
+      <span class="paginav-name">{{ .Title }}</span>
+    </a>
+    {{- end }}
+    {{- with $pages.Prev $current }}
+    <a class="next" href="{{ .RelPermalink }}">
+      <span class="title">다음글 »</span>
+      <span class="paginav-name">{{ .Title }}</span>
+    </a>
+    {{- end }}
+  </nav>
+  {{- end -}}
+{{- end -}}

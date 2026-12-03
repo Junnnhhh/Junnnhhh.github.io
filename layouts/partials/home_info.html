@@ -1,0 +1,44 @@
+
+<section class="terminal-home">
+  <div class="terminal-window">
+    <div class="terminal-titlebar">
+      <div class="terminal-dots" aria-hidden="true">
+        <span></span><span></span><span></span>
+      </div>
+      <span>junnnhhh@github:~</span>
+    </div>
+
+    <div class="terminal-body">
+      <p class="terminal-command">$ whoami</p>
+      <h1>Backend Developer<span class="cursor">_</span></h1>
+      <p class="terminal-description">
+        Building reliable systems and documenting what I learn.
+      </p>
+
+      <p class="terminal-command">$ cat tech-stack.txt</p>
+      <div class="terminal-stack">
+        {{ range (slice "Java" "Spring Boot" "Kafka" "Linux" "Docker") }}
+          <span>{{ . }}</span>
+        {{ end }}
+      </div>
+
+      <p class="terminal-command">$ ls ./recent-posts/</p>
+      <ul class="terminal-posts">
+        {{ range first 3 (where
+          (where site.RegularPages "Section" "posts")
+          "Draft" false).ByDate.Reverse }}
+          <li>
+            <span class="file-icon" aria-hidden="true">▸</span>
+            <a href="{{ .RelPermalink }}">{{ .Title }}</a>
+          </li>
+        {{ else }}
+          <li class="terminal-empty">No posts yet.</li>
+        {{ end }}
+      </ul>
+
+      <p class="terminal-prompt" aria-hidden="true">
+        $ <span class="cursor">_</span>
+      </p>
+    </div>
+  </div>
+</section>
