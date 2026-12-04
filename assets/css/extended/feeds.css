@@ -31,14 +31,21 @@
 .feed-content :is(ul, ol) { padding-left: 22px; }
 .feed-content li + li { margin-top: 4px; }
 .feed-content a { color: var(--link); text-decoration: underline; }
-.feed-content blockquote { border-left: 3px solid var(--accent); padding-left: 14px; color: var(--secondary); }
-.feed-content pre { max-width: 100%; overflow-x: auto; padding: 14px; border: 1px solid var(--border); border-radius: 8px; background: var(--code-bg); line-height: 1.6; }
+.feed-content blockquote { position: relative; margin-inline: 0; padding-inline: 0; border: 0; color: var(--secondary); }
+.feed-content blockquote::before { content: ""; position: absolute; inset-block: 0; left: -10px; width: 3px; background: var(--accent); }
+.feed-content pre { max-width: 100%; overflow-x: auto; padding: 14px; border: 1px solid var(--border); border-radius: 8px; background: var(--code-bg); font-size: 12px; line-height: 20px; }
 .feed-content code { font-size: 12px; }
 .feed-content :not(pre) > code { background: var(--code-bg); padding: 2px 5px; border-radius: 4px; overflow-wrap: anywhere; }
-.feed-content pre code { padding: 0; background: transparent; }
-.feed-content .highlight { max-width: 100%; overflow-x: auto; }
-.feed-content .highlight table { margin: 0; }
-.feed-content .highlight td { padding: 0; border: 0; }
+.feed-content pre code { display: block; padding: 0; background: transparent; line-height: inherit; white-space: pre; overflow-wrap: normal; word-break: normal; }
+.feed-content .highlight { max-width: 100%; overflow-x: auto; border: 1px solid var(--border); border-radius: 8px; background: var(--code-bg); }
+.feed-content .highlight pre.chroma { margin: 0; padding: 12px 0; border: 0; border-radius: 0; overflow: visible; }
+.feed-content .highlight pre.chroma code { padding: 0; }
+.feed-content .highlight .lntable { display: table; margin: 0; overflow: visible; }
+.feed-content .highlight td { padding: 0; border: 0; vertical-align: top; }
+/* Keep number and code rows on the same fixed baseline, including blank lines. */
+.feed-content .chroma :is(.lnt, .ln, .line) { line-height: 20px; }
+.feed-content .chroma .line { min-height: 20px; }
+.feed-content .chroma .lnt { display: block; }
 .feed-content table { display: block; max-width: 100%; overflow-x: auto; border-collapse: collapse; }
 .feed-content :is(th, td) { padding: 6px 10px; border: 1px solid var(--border); }
 .feed-content img { max-width: 100%; height: auto; border-radius: 8px; }
