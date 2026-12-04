@@ -1,0 +1,34 @@
+{{ define "main" }}
+{{ $pages := .RegularPagesRecursive }}
+<section class="feeds" aria-labelledby="feeds-title">
+  <header class="feeds-header">
+    <span class="feeds-eyebrow">DEVELOPER NOTES</span>
+    <h1 id="feeds-title">Feeds<span>_</span></h1>
+    <p>{{ .Description }}</p>
+  </header>
+  <div class="feeds-search" role="search" hidden>
+    <label for="feed-query">Search</label>
+    <div class="feeds-search-field">
+      <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><circle cx="10.5" cy="10.5" r="6.5"/><path d="m16 16 5 5"/></svg>
+      <input id="feed-query" type="search" placeholder="궁금한 주제나 키워드를 검색하세요" autocomplete="off" aria-controls="feed-list" aria-describedby="feed-status">
+    </div>
+  </div>
+  <div class="feeds-toolbar"><span>최근 메모</span><p id="feed-status" role="status" aria-live="polite">전체 메모 · {{ len $pages }}개</p></div>
+  <div id="feed-list" class="feeds-list">
+    {{ range $pages.ByDate.Reverse }}
+    <article class="feed-item" data-search="{{ printf "%s %s %s %s %s" .Title .Plain .Description (delimit (.Params.tags | default slice) " ") (delimit (.Params.categories | default slice) " ") }}">
+      <div class="feed-rail" aria-hidden="true"><span class="feed-avatar">J<span>·</span></span><span class="feed-line"></span></div>
+      <div class="feed-body">
+        <div class="feed-meta"><strong>{{ site.Params.author }}</strong><span>@junnnhhh</span><time datetime="{{ .Date.Format "2006-01-02T15:04:05Z07:00" }}">{{ .Date.Format "2006.01.02" }}</time></div>
+        <div class="feed-story"><h2>{{ .Title }}</h2><div class="feed-content">{{ .Content }}</div></div>
+        {{ with .Params.tags }}<ul class="feed-tags" aria-label="태그">{{ range . }}<li><span>#{{ . }}</span></li>{{ end }}</ul>{{ end }}
+      </div>
+    </article>
+    {{ end }}
+  </div>
+  <div id="feed-empty" class="feed-empty" {{ if $pages }}hidden{{ end }}><h2>아직 메모가 없습니다.</h2><p>자주 쓰는 명령어나 기억해 둘 개념을 기록해 보세요.</p></div>
+  <noscript><p class="feeds-noscript">검색 기능은 JavaScript를 켜면 사용할 수 있습니다. 아래에서 모든 글을 읽을 수 있습니다.</p></noscript>
+</section>
+{{ $script := resources.Get "js/feeds.js" | minify | fingerprint }}
+<script src="{{ $script.RelPermalink }}" integrity="{{ $script.Data.Integrity }}" defer></script>
+{{ end }}
