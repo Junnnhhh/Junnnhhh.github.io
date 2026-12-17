@@ -4,7 +4,6 @@
   <header class="feeds-header">
     <span class="feeds-eyebrow">DEVELOPER NOTES</span>
     <h1 id="feeds-title">Feeds<span>_</span></h1>
-    <p>{{ .Description }}</p>
   </header>
   <div class="feeds-search" role="search" hidden>
     <label for="feed-query">Search</label>
@@ -12,6 +11,7 @@
       <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><circle cx="10.5" cy="10.5" r="6.5"/><path d="m16 16 5 5"/></svg>
       <input id="feed-query" type="search" placeholder="궁금한 주제나 키워드를 검색하세요" autocomplete="off" aria-controls="feed-list" aria-describedby="feed-status">
     </div>
+    <div class="feeds-filters" role="group" aria-label="태그 필터" hidden></div>
   </div>
   <div class="feeds-toolbar"><span>최근 메모</span><p id="feed-status" role="status" aria-live="polite">전체 메모 · {{ len $pages }}개</p></div>
   <div id="feed-list" class="feeds-list">
