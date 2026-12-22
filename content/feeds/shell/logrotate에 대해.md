@@ -64,3 +64,21 @@ vi /etc/logrotate.d/파일명
 #### copytruncate와 create의 차이
 copytruncate의 경우, 기존 로그 데이터를 백업 데이터로 복사 후, truncate 처리를 항 inode를 유지함.
 create의 경우, 기존 로그 데이터를 이름을 변경하고, 새로 만드는 것 inode가 신규.
+
+---
+#### 설정 적용 및 테스트
+
+설정 파일 검증 (실제 수행되지 않음)
+```Bash
+logrotate -d /etc/logrotate.d/myapp
+```
+
+상세 로그를 출력하면 서 실행
+```Bash
+logrotate -v /etc/logrotate.d/myapp
+```
+
+조건에 관계없이 강제 실행
+```Bash
+logrotate -vf /etc/logrotate.d/myapp
+```
