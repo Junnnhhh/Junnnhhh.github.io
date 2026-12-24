@@ -3,7 +3,14 @@
 .feeds-eyebrow { color: var(--secondary); font: 11px var(--font-mono); letter-spacing: 2px; }
 .feeds-header h1 { font-size: 38px; letter-spacing: -1.5px; margin: 8px 0; }
 .feeds-header h1 span { color: var(--accent); }
-.feeds-filters:not([hidden]) { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 12px; }
+.feeds-filter-row { display: flex; align-items: flex-start; gap: 8px; margin-top: 12px; }
+.feeds-filters { display: flex; flex: 1; min-width: 0; flex-wrap: wrap; gap: 8px; position: relative; }
+.feeds-filters.is-folded button:first-child { order: -2; }
+.feeds-filters.is-folded button[aria-pressed="true"] { order: -1; }
+.feeds-filters.is-folded button { white-space: nowrap; max-width: 100%; overflow: hidden; text-overflow: ellipsis; }
+.feeds-toggle { flex: none; display: grid; place-items: center; width: 34px; height: 34px; border-radius: 50%; color: var(--accent); cursor: pointer; }
+.feeds-toggle:hover { background: color-mix(in srgb, var(--accent) 12%, transparent); }
+.feeds-toggle[aria-expanded="true"] svg { transform: rotate(180deg); }
 .feeds-filters button { border: 1px solid var(--border); border-radius: 20px; padding: 6px 12px; color: var(--secondary); font-size: 13px; cursor: pointer; overflow-wrap: anywhere; }
 .feeds-filters button:hover, .feeds-filters button[aria-pressed="true"] { color: var(--accent); border-color: var(--accent); }
 .feeds-filters button[aria-pressed="true"] { background: color-mix(in srgb, var(--accent) 12%, transparent); font-weight: 600; }

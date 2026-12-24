@@ -25,14 +25,43 @@
       selected = key;
       filters.querySelector('[aria-pressed="true"]').setAttribute('aria-pressed', 'false');
       button.setAttribute('aria-pressed', 'true');
+      updateTags();
       filter();
     });
     filters.append(button);
   });
-  filters.hidden = labels.size === 1;
+  const row = filters.parentElement;
+  const toggle = row.querySelector('.feeds-toggle');
+  const buttons = Array.from(filters.children);
+  let expanded = false;
+  function updateTags() {
+    // Measure all tags at full width before reserving space for the toggle.
+    filters.classList.add('is-folded');
+    buttons.forEach(button => button.hidden = false);
+    toggle.hidden = true;
+    const wraps = buttons.some(button => button.offsetTop > 0);
+    toggle.hidden = !wraps;
+    toggle.setAttribute('aria-label', expanded ? '해시태그 접기' : '해시태그 펼치기');
+    toggle.setAttribute('aria-expanded', String(expanded));
+    filters.classList.toggle('is-folded', !expanded);
+    if (wraps && !expanded) {
+      const overflow = buttons.filter(button => button.offsetTop > 0);
+      overflow.forEach(button => button.hidden = true);
+    }
+  }
+  toggle.addEventListener('click', () => {
+    expanded = !expanded;
+    updateTags();
+  });
   const status = document.getElementById('feed-status');
   const empty = document.getElementById('feed-empty');
   document.querySelector('.feeds-search').hidden = false;
+  if (labels.size > 1) {
+    row.hidden = false;
+    updateTags();
+    new ResizeObserver(updateTags).observe(row);
+    document.fonts.ready.then(updateTags);
+  }
   function filter() {
     const query = normalize(input.value);
     const terms = query.split(' ').filter(Boolean);

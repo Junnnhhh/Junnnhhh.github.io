@@ -11,7 +11,12 @@
       <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><circle cx="10.5" cy="10.5" r="6.5"/><path d="m16 16 5 5"/></svg>
       <input id="feed-query" type="search" placeholder="궁금한 주제나 키워드를 검색하세요" autocomplete="off" aria-controls="feed-list" aria-describedby="feed-status">
     </div>
-    <div class="feeds-filters" role="group" aria-label="태그 필터" hidden></div>
+    <div class="feeds-filter-row" hidden>
+      <div id="feed-filters" class="feeds-filters" role="group" aria-label="태그 필터"></div>
+      <button type="button" class="feeds-toggle" aria-controls="feed-filters" aria-expanded="false" aria-label="해시태그 펼치기" hidden>
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg>
+      </button>
+    </div>
   </div>
   <div class="feeds-toolbar"><span>최근 메모</span><p id="feed-status" role="status" aria-live="polite">전체 메모 · {{ len $pages }}개</p></div>
   <div id="feed-list" class="feeds-list">
