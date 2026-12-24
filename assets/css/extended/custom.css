@@ -140,36 +140,6 @@ samp {
   font-size: 12px;
 }
 
-.terminal-posts {
-  list-style: none;
-  padding: 0;
-  margin: 0 0 18px;
-}
-
-.terminal-posts li {
-  margin-bottom: 8px;
-  overflow-wrap: anywhere;
-}
-
-.terminal-posts a {
-  color: #c9d1d9;
-  text-decoration: none;
-}
-
-.terminal-posts a:hover {
-  color: #58a6ff;
-  text-decoration: underline;
-}
-
-.file-icon {
-  color: #58a6ff;
-  margin-right: 8px;
-}
-
-.terminal-empty {
-  color: #8b949e;
-}
-
 .terminal-prompt {
   color: #7ee787;
 }

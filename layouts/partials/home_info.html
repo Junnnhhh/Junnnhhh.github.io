@@ -10,7 +10,7 @@
 
     <div class="terminal-body">
       <p class="terminal-command">$ whoami</p>
-      <h1>Backend Developer<span class="cursor">_</span></h1>
+      <h1>{{ site.Params.homeInfoParams.Content }}<span class="cursor">_</span></h1>
       <p class="terminal-description">
         Building reliable systems and documenting what I learn.
       </p>
@@ -22,23 +22,21 @@
         {{ end }}
       </div>
 
-      <p class="terminal-command">$ ls ./recent-posts/</p>
-      <ul class="terminal-posts">
-        {{ range first 3 (where
-          (where site.RegularPages "Section" "posts")
-          "Draft" false).ByDate.Reverse }}
-          <li>
-            <span class="file-icon" aria-hidden="true">▸</span>
-            <a href="{{ .RelPermalink }}">{{ .Title }}</a>
-          </li>
-        {{ else }}
-          <li class="terminal-empty">No posts yet.</li>
-        {{ end }}
-      </ul>
-
       <p class="terminal-prompt" aria-hidden="true">
         $ <span class="cursor">_</span>
       </p>
     </div>
   </div>
 </section>
+<section class="activity terminal-window" aria-label="GitHub activity">
+  <header>
+    <h2>$ git activity</h2>
+    <p role="status">Loading public commits…</p>
+    <select aria-label="Repository" disabled><option value="">All repositories</option></select>
+  </header>
+  <div class="history" tabindex="0" aria-label="Commit calendar"><div class="grass"></div></div>
+  <div class="scale"><span>Past year · KST</span>Less <i></i><i data-level="1"></i><i data-level="2"></i><i data-level="3"></i><i data-level="4"></i> More</div>
+  <header><h2>$ git log -5</h2><a href="https://github.com/Junnnhhh">GitHub ↗</a></header>
+  <ol></ol>
+</section>
+<script type="module" src="{{ "js/activity.mjs" | relURL }}"></script>

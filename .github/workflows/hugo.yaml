@@ -2,6 +2,8 @@
 name: Deploy Hugo to GitHub Pages
 
 on:
+  schedule:
+    - cron: '17 */6 * * *'
   push:
     branches: [main]
   workflow_dispatch:
@@ -32,6 +34,11 @@ jobs:
       - name: Configure Pages
         id: pages
         uses: actions/configure-pages@v5
+
+      - name: Collect public commits
+        run: node scripts/activity.mjs
+        env:
+          GH_TOKEN: ${{ github.token }}
 
       - name: Build
         run: hugo --minify --baseURL "${{ steps.pages.outputs.base_url }}/"
